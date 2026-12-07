@@ -1,0 +1,93 @@
+import sqlite3
+
+from student import Student
+from course import Course
+
+
+class RegistrationDatabase:
+    """Handles all SQLite operations for the College Registration System."""
+
+    def __init__(self, db_name='registration.db'):
+        self.__conn = sqlite3.connect(db_name)
+        self.__conn.execute('PRAGMA foreign_keys = ON')
+        self.__cur = self.__conn.cursor()
+        self.__create_tables()
+
+    def __create_tables(self):
+        # Create the Students, Courses, and Enrollments tables if not already exist. 
+        # Define the Unique constraint for each table and FOREIGN KEY columns for Enrollments.
+        pass
+
+    # ---------------- Students ----------------
+
+    def add_student(self, student):
+        # Insert a new row into the Students table using the given Student object.
+        pass
+
+    def update_student(self, student):
+        # Update the Name and Major columns of the row whose StudentID matches
+        # the given Student object.
+        pass
+
+    def student_exists(self, student_id):
+        # Return True if a row with this StudentID exists in Students, False otherwise.
+        pass
+
+    def get_all_students(self):
+        # Return a list of Student objects, one per row in Students, ordered by StudentID.
+        pass
+
+    # ---------------- Courses ----------------
+
+    def add_course(self, course):
+        # Insert a new row into the Courses table using the given Course object.
+        pass
+
+    def update_course(self, course):
+        # Update the Title, Department, and Credits columns of the row whose
+        # CourseID matches the given Course object.
+        pass
+
+    def course_exists(self, course_id):
+        # Return True if a row with this CourseID exists in Courses, False otherwise.
+        pass
+
+    def get_all_courses(self):
+        # Return a list of Course objects, one per row in Courses, ordered by CourseID.
+        pass
+
+    # ---------------- Enrollments ----------------
+
+    def add_enrollment(self, enrollment):
+        # Insert a new row into the Enrollments table using the given Enrollment
+        # object, then commit immediately.
+        pass
+
+    def get_all_enrollments(self):
+        # Return a list of (student name, course title) tuples, one per row in
+        # Enrollments, joined with Students and Courses.
+        pass
+
+    def get_students_in_course(self, course_id):
+        # Return a (course title, list of student names) tuple for the given
+        # CourseID. The title should be None if the course does not exist.
+        pass
+
+    def get_courses_for_student(self, student_id):
+        # Return a (student name, list of course titles) tuple for the given
+        # StudentID. The name should be None if the student does not exist.
+        pass
+
+    # ---------------- Transaction control ----------------
+
+    def commit(self):
+        # Commit any pending changes to the database.
+        pass
+
+    def rollback(self):
+        # Roll back any pending, uncommitted changes to the database.
+        pass
+
+    def close(self):
+        # Close the database connection.
+        pass
