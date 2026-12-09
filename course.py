@@ -40,7 +40,7 @@ class Course:
         return f"Course({self.__course_id}, {self.__title}, {self.__department}, {self.__credits})"
 
     # Visually appealing formatted representation of Student Objects
-    def print_student(self):
+    def print_course(self):
         print("Course Information")
         print("------------------------------------------")
         print(f"Course Title: {self.__course_id}")
