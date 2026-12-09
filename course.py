@@ -33,11 +33,11 @@ class Course:
 
     # String representation of Course Objects
     def __str__(self):
-        return f"Course ID: {self.__course_id}, Course Title: {self.__title!r}, Department: {self.__department!r}, Credits: {self.__credits}"
+        return f"Course ID: {self.__course_id}, Course Title: {self.__title}, Department: {self.__department}, Credits: {self.__credits}"
 
     # Representation of Course Objects for debugging
     def __repr__(self):
-        return f"Course({self.__course_id}, {self.__title}, {self.__department}, {self.__credits})"
+        return f"Course({self.__course_id}, {self.__title!r}, {self.__department!r}, {self.__credits})"
 
     # Visually appealing formatted representation of Course Objects
     def print_course(self):
