@@ -14,7 +14,14 @@ class RegistrationDatabase:
         self.__create_tables()
 
     def __create_tables(self):
-        # Create the Students, Courses, and Enrollments tables if not already exist. 
+        # Create the Students table
+        self.__cur.execute('''CREATE TABLE IF NOT EXISTS Students (StudentID INTEGER PRIMARY KEY NOT NULL, Name TEXT, Major TEXT)''')
+
+        # Create the Courses table
+
+        # Create the Enrollments table
+
+         
         # Define the Unique constraint for each table and FOREIGN KEY columns for Enrollments.
         pass
 
