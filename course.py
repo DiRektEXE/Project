@@ -43,6 +43,7 @@ class Course:
     def print_course(self):
         print("Course Information")
         print("------------------------------------------")
-        print(f"Course Title: {self.__course_id}")
+        print(f"Course ID: {self.__course_id}")
+        print(f"Course Title: {self.__title}")
         print(f"Department: {self.__department}")
         print(f"Credits: {self.__credits}")
