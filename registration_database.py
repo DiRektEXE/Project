@@ -18,11 +18,11 @@ class RegistrationDatabase:
         cur = self.__cur
         cur.execute('''CREATE TABLE IF NOT EXISTS Students (StudentID INTEGER PRIMARY KEY NOT NULL, Name TEXT NOT NULL, Major TEXT NOT NULL)''')
 
-        # Create the Courses table
+        # Create the Courses table with the unique constraint
         cur.execute('''CREATE TABLE IF NOT EXISTS Courses (CourseID INTEGER PRIMARY KEY NOT NULL, Title TEXT NOT NULL, Department TEXT NOT NULL, Credits INTEGER NOT NULL)''')
         
         # Create the Enrollments table
-        cur.execute('''CREATE TABLE IF NOT EXISTS Enrollment (EnrollmentID INTEGER PRIMARY KEY NOT NULL, StudentID INTEGER FOREIGN KEY NOT NULL, CourseID INTEGER FOREIGN KEY NOT NULL, EnrollDate TEXT NOT NULL)''')
+        cur.execute('''CREATE TABLE IF NOT EXISTS Enrollments (EnrollmentID INTEGER PRIMARY KEY NOT NULL, StudentID INTEGER FOREIGN KEY (StudentID) REFERENCES Students(StudentID) NOT NULL, CourseID INTEGER FOREIGN KEY (CourseID) REFERENCES Courses(CourseID) NOT NULL, EnrollDate TEXT NOT NULL)''')
          
         # Define the Unique constraint for each table and FOREIGN KEY columns for Enrollments.
         
