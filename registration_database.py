@@ -29,6 +29,7 @@ class RegistrationDatabase:
         Credits INTEGER NOT NULL)''')
         
         # Create the Enrollments table
+        # Define the Unique constraint for each table and FOREIGN KEY columns for Enrollments
         cur.execute('''CREATE TABLE IF NOT EXISTS Enrollments (
         EnrollmentID INTEGER PRIMARY KEY NOT NULL, 
         StudentID INTEGER NOT NULL, 
@@ -38,9 +39,7 @@ class RegistrationDatabase:
         FOREIGN KEY (CourseID) REFERENCES Courses(CourseID),
         CONSTRAINT UQ_StudentCourseID UNIQUE (StudentID, CourseID)
         )''')
-         
-        # Define the Unique constraint for each table and FOREIGN KEY columns for Enrollments.
-        
+              
 
 
     # ---------------- Students ----------------
@@ -107,12 +106,15 @@ class RegistrationDatabase:
 
     def commit(self):
         # Commit any pending changes to the database.
-        pass
+        connection = self.__conn
+        connection.commit()
 
     def rollback(self):
         # Roll back any pending, uncommitted changes to the database.
-        pass
+        connection = self.__conn
+        connection.rollback()
 
     def close(self):
         # Close the database connection.
-        pass
+        connection = self.__conn
+        connection.close()
