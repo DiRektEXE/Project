@@ -31,12 +31,12 @@ class RegistrationDatabase:
         # Create the Enrollments table
         cur.execute('''CREATE TABLE IF NOT EXISTS Enrollments (
         EnrollmentID INTEGER PRIMARY KEY NOT NULL, 
-        StudentID INTEGER FOREIGN KEY (StudentID) 
-            REFERENCES Students(StudentID) NOT NULL, 
-        CourseID INTEGER FOREIGN KEY (CourseID) 
-            REFERENCES Courses(CourseID) NOT NULL, 
+        StudentID INTEGER NOT NULL, 
+        CourseID INTEGER NOT NULL, 
         EnrollDate TEXT NOT NULL
         ),
+        FOREIGN KEY (StudentID) REFERENCES Students(StudentID),
+        FOREIGN KEY (CourseID) REFERENCES Courses(CourseID),
         CONSTRAINT UQ_StudentCourseID UNIQUE (StudentID, CourseID)''')
          
         # Define the Unique constraint for each table and FOREIGN KEY columns for Enrollments.
