@@ -16,13 +16,28 @@ class RegistrationDatabase:
     def __create_tables(self):
         # Create the Students table
         cur = self.__cur
-        cur.execute('''CREATE TABLE IF NOT EXISTS Students (StudentID INTEGER PRIMARY KEY NOT NULL, Name TEXT NOT NULL, Major TEXT NOT NULL)''')
+        cur.execute('''CREATE TABLE IF NOT EXISTS Students (
+        StudentID INTEGER PRIMARY KEY NOT NULL, 
+        Name TEXT NOT NULL, 
+        Major TEXT NOT NULL)''')
 
         # Create the Courses table with the unique constraint
-        cur.execute('''CREATE TABLE IF NOT EXISTS Courses (CourseID INTEGER PRIMARY KEY NOT NULL, Title TEXT NOT NULL, Department TEXT NOT NULL, Credits INTEGER NOT NULL)''')
+        cur.execute('''CREATE TABLE IF NOT EXISTS Courses (
+        CourseID INTEGER PRIMARY KEY NOT NULL, 
+        Title TEXT NOT NULL, 
+        Department TEXT NOT NULL, 
+        Credits INTEGER NOT NULL)''')
         
         # Create the Enrollments table
-        cur.execute('''CREATE TABLE IF NOT EXISTS Enrollments (EnrollmentID INTEGER PRIMARY KEY NOT NULL, StudentID INTEGER FOREIGN KEY (StudentID) REFERENCES Students(StudentID) NOT NULL CONSTRAINT UQ_StudentCourseID UNIQUE (StudentID, CourseID), CourseID INTEGER FOREIGN KEY (CourseID) REFERENCES Courses(CourseID) NOT NULL, EnrollDate TEXT NOT NULL)''')
+        cur.execute('''CREATE TABLE IF NOT EXISTS Enrollments (
+        EnrollmentID INTEGER PRIMARY KEY NOT NULL, 
+        StudentID INTEGER FOREIGN KEY (StudentID) 
+            REFERENCES Students(StudentID) NOT NULL, 
+        CourseID INTEGER FOREIGN KEY (CourseID) 
+            REFERENCES Courses(CourseID) NOT NULL, 
+        EnrollDate TEXT NOT NULL
+        ),
+        CONSTRAINT UQ_StudentCourseID UNIQUE (StudentID, CourseID)''')
          
         # Define the Unique constraint for each table and FOREIGN KEY columns for Enrollments.
         
