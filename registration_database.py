@@ -53,11 +53,16 @@ class RegistrationDatabase:
     def update_student(self, student):
         # Update the Name and Major columns of the row whose StudentID matches
         # the given Student object.
-        pass
+        sql = """UPDATE Students SET Name = ?, Major = ? WHERE StudentID = ?"""
+        self.__cur.execute(sql, (student.get_name(), student.get_major(), student.get_student_id()))
+        self.__conn.commit()
 
     def student_exists(self, student_id):
         # Return True if a row with this StudentID exists in Students, False otherwise.
-        pass
+        sql = """SELECT 1 FROM Students WHERE StudentID = ?"""
+        self.__cur.execute(sql, (student_id,))
+        return self.__cur.fetchone() is not None
+        
 
     def get_all_students(self):
         # Return a list of Student objects, one per row in Students, ordered by StudentID.
