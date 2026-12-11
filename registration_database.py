@@ -137,14 +137,16 @@ class RegistrationDatabase:
         course_title = row[0]
 
         # Second query starts here
-        sql = """SELECT s.Name
+        sql = """
+                SELECT s.Name
                 FROM Enrollments e
                 JOIN Students s ON e.StudentID = s.StudentID
-                ORDER BY s.Name WHERE e.CourseID = ?
+                WHERE e.CourseID = ?
+                ORDER BY s.Name 
                 """
         self.__cur.execute(sql,(course_id,))
-        
-        
+        rows = self.__cur.fetchall()
+        return [row[0] for row in rows]
         
         
         
