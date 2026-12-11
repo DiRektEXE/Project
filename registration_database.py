@@ -120,20 +120,20 @@ class RegistrationDatabase:
                  JOIN Courses c ON e.CourseID = c.CourseID
                  ORDER BY s.Name, c.Title"""
         self.__cur.execute(sql)
-        return self.__cur.fetchall() #Return list
+        return self.__cur.fetchall() 
 
     def get_students_in_course(self, course_id):
         # Return a (course title, list of student names) tuple for the given
         # CourseID. The title should be None if the course does not exist.
         sql = """SELECT c.Title FROM Courses c WHERE CourseID = ?"""
-        self.__cur.execute(sql, (course_id))
+        self.__cur.execute(sql, (course_id,))
         row = self.__cur.fetchone()
         
-        if row == None:
-            print("Can't Acquire Course\nReason: Course doesn't exist.")
-            return None
+        if row is None:
+            # print("Can't Acquire Course\nReason: Course doesn't exist.")
+            return (None,[])
 
-        else: course_title = row[0]
+        course_title = row[0]
 
         # Second query starts here
 
