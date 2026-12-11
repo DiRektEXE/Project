@@ -83,7 +83,9 @@ class RegistrationDatabase:
     def update_course(self, course):
         # Update the Title, Department, and Credits columns of the row whose
         # CourseID matches the given Course object.
-        pass
+        sql = """UPDATE Courses SET Title = ?, Department = ?, Credits = ? WHERE CourseID = ?"""
+        self.__cur.execute(sql, (course.get_title(), course.get_department(), course.get_credits(), course.get_course_id()))
+        self.__conn.commit()
 
     def course_exists(self, course_id):
         # Return True if a row with this CourseID exists in Courses, False otherwise.
