@@ -128,11 +128,12 @@ class RegistrationDatabase:
         sql = """SELECT c.Title FROM Courses c WHERE CourseID = ?"""
         self.__cur.execute(sql, (course_id))
         row = self.__cur.fetchone()
+        
         if row == None:
             print("Can't Acquire Course\nReason: Course doesn't exist.")
             return None
 
-        course_title = row[0] if row else None
+        else: course_title = row[0]
 
         # Second query starts here
 
