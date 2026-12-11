@@ -128,7 +128,8 @@ class RegistrationDatabase:
         sql = """SELECT c.Title FROM Courses c WHERE CourseID = ?"""
         self.__cur.execute(sql, (course_id,))
         row = self.__cur.fetchone()
-        
+
+        # Edge Case: Course Doesn't exist
         if row is None:
             # print("Can't Acquire Course\nReason: Course doesn't exist.")
             return (None,[])
@@ -136,10 +137,20 @@ class RegistrationDatabase:
         course_title = row[0]
 
         # Second query starts here
-
-
+        sql = """SELECT s.Name
+                FROM Enrollments e
+                JOIN Students s ON e.StudentID = s.StudentID
+                ORDER BY s.Name WHERE e.CourseID = ?
+                """
+        self.__cur.execute(sql,(course_id,))
+        
+        
+        
+        
+        
         
 
+    
     def get_courses_for_student(self, student_id):
         # Return a (student name, list of course titles) tuple for the given
         # StudentID. The name should be None if the student does not exist.
