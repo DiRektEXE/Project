@@ -9,28 +9,44 @@ class RegistrationDatabase:
     """Handles all SQLite operations for the College Registration System."""
 
     def __init__(self, db_name='registration.db'):
+        # Establish a connection to the SQLite database.
         self.__conn = sqlite3.connect(db_name)
+
+        # Enable referential integrity to prevent enrollments
+        # referencing nonexistent students or courses.
         self.__conn.execute('PRAGMA foreign_keys = ON')
+
+        # Create a reusable cursor for executing SQL statements.
         self.__cur = self.__conn.cursor()
+
+        # Initialize the required tables if they do not exist.
         self.__create_tables()
 
+
     def __create_tables(self):
-        # Create the Students table
+
+        # Create the Students table, using StudentID as the
+        # unique identifier for each student.
+        
         cur = self.__cur
         cur.execute('''CREATE TABLE IF NOT EXISTS Students (
         StudentID INTEGER PRIMARY KEY NOT NULL, 
         Name TEXT NOT NULL, 
         Major TEXT NOT NULL)''')
 
-        # Create the Courses table with the unique constraint
+        # Create the Courses table, using CourseID as the unique identifier for each course.
         cur.execute('''CREATE TABLE IF NOT EXISTS Courses (
         CourseID INTEGER PRIMARY KEY NOT NULL, 
         Title TEXT NOT NULL, 
         Department TEXT NOT NULL, 
         Credits INTEGER NOT NULL)''')
         
-        # Create the Enrollments table
-        # Define the Unique constraint for each table and FOREIGN KEY columns for Enrollments
+        # Create the Enrollments table to establish a many-to-many
+        # relationship between students and courses.
+
+        # Foreign keys ensure that referenced students and courses exist.
+        # The composite UNIQUE constraint prevents a student from
+        # enrolling in the same course more than once.
         cur.execute('''CREATE TABLE IF NOT EXISTS Enrollments (
         EnrollmentID INTEGER PRIMARY KEY NOT NULL, 
         StudentID INTEGER NOT NULL, 
@@ -44,7 +60,8 @@ class RegistrationDatabase:
 
 
     # ---------------- Students ----------------
-
+    # Leave the transaction uncommitted so the DataLoader
+    # can process an entire file as a single transaction.
     def add_student(self, student):
         # Insert a new row into the Students table using the given Student object.
         sql = """INSERT INTO Students (StudentID, Name, Major) VALUES (?, ?, ?)"""
@@ -74,7 +91,8 @@ class RegistrationDatabase:
         
 
     # ---------------- Courses ----------------
-
+    # Leave the transaction uncommitted so the DataLoader
+    # can process an entire file as a single transaction.
     def add_course(self, course):
         # Insert a new row into the Courses table using the given Course object.
         sql = """INSERT INTO Courses (CourseID, Title, Department, Credits) VALUES (?, ?, ?, ?)"""
@@ -106,8 +124,9 @@ class RegistrationDatabase:
     # ---------------- Enrollments ----------------
 
     def add_enrollment(self, enrollment):
-        # Insert a new row into the Enrollments table using the given Enrollment
-        # object, then commit immediately.
+        # Commit immediately because enrollments are processed
+        # individually rather than through batch file imports.
+        # Insert a new row into the Enrollments table using the given Enrollment object.
         sql = """INSERT INTO Enrollments (StudentID, CourseID, EnrollDate) VALUES (?, ?, ?)"""
         self.__cur.execute(sql, (enrollment.get_student_id(), enrollment.get_course_id(), enrollment.get_enroll_date()))
         self.__conn.commit()
@@ -132,7 +151,7 @@ class RegistrationDatabase:
         self.__cur.execute(course_title_sql, (course_id,))
         row = self.__cur.fetchone()
 
-        # Edge Case: Course Doesn't exist
+        # Guard clause: Exit early if no matching course exists.
         if row is None:
             # print("Can't Acquire Course\nReason: Course doesn't exist.")
             return (None,[])
@@ -154,19 +173,35 @@ class RegistrationDatabase:
 
 
     def get_courses_for_student(self, student_id):
-        # Return a (student name, list of course titles) tuple for the given
-        # StudentID. The name should be None if the student does not exist.
+        """
+        Retrieve a student's name and enrolled course titles.
+
+        Args:
+            student_id: Unique identifier of the student.
+
+        Returns:
+            A tuple containing the student's name and an
+            alphabetically ordered list of course titles.
+
+            Returns (None, []) if the student does not exist.
+            Returns (student_name, []) if the student exists
+            but has no enrollments.
+        """
+
+        # Query 1: Retrieve the student's name and verify its existence
         student_name_sql = """SELECT s.Name FROM Students s WHERE StudentID = ? """
         self.__cur.execute(student_name_sql, (student_id,))
         row = self.__cur.fetchone()
 
-        # Edge Case: Student Doesn't exist
+        # Guard clause: Exit early if no matching student exists.
         if row is None:
             # print("Can't Acquire Student\nReason: Student doesn't exist.")
             return (None,[])
-        
+
+        # Extract the name from the single-column result tuple.
         student_name = row[0]
-    # Second query starts here
+
+        # Query 2: Retrieve the titles of courses the student is enrolled in, ordered alphabetically
         course_titles_sql = """
                     SELECT c.Title
                     FROM Enrollments e
@@ -175,9 +210,17 @@ class RegistrationDatabase:
                     ORDER BY c.Title
                     """
         self.__cur.execute(course_titles_sql, (student_id,))
+
+        # Retrieve all matching courses because a student may have multiple enrollments.
         rows = self.__cur.fetchall()
+
+        # Convert single-element tuples into a list of strings.
         course_titles = [row[0] for row in rows]
-        return (student_name, course_titles)    
+
+        # Return both values in the expected tuple structure.
+        return (student_name, course_titles)
+
+
     # ---------------- Transaction control ----------------
 
     def commit(self):
