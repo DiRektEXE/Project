@@ -66,7 +66,11 @@ class RegistrationDatabase:
 
     def get_all_students(self):
         # Return a list of Student objects, one per row in Students, ordered by StudentID.
-        pass
+        sql = """SELECT StudentID, Name, Major FROM Students ORDER BY StudentID"""
+        self.__cur.execute(sql)
+        rows = self.__cur.fetchall()
+        return [Student(row[0], row[1], row[2]) for row in rows]
+        
 
     # ---------------- Courses ----------------
 
