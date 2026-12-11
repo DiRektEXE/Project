@@ -1,8 +1,9 @@
+# Database Access Layer for the College Registration System
 import sqlite3
 
 from student import Student
 from course import Course
-
+ 
 
 class RegistrationDatabase:
     """Handles all SQLite operations for the College Registration System."""
@@ -127,8 +128,8 @@ class RegistrationDatabase:
     def get_students_in_course(self, course_id):
         # Return a (course title, list of student names) tuple for the given
         # CourseID. The title should be None if the course does not exist.
-        student_names_sql = """SELECT c.Title FROM Courses c WHERE CourseID = ?"""
-        self.__cur.execute(student_names_sql, (course_id,))
+        course_title_sql = """SELECT c.Title FROM Courses c WHERE CourseID = ?"""
+        self.__cur.execute(course_title_sql, (course_id,))
         row = self.__cur.fetchone()
 
         # Edge Case: Course Doesn't exist
@@ -139,14 +140,14 @@ class RegistrationDatabase:
         course_title = row[0]
 
         # Second query starts here
-        course_title_sql = """
+        student_names_sql = """
                 SELECT s.Name
                 FROM Enrollments e
                 JOIN Students s ON e.StudentID = s.StudentID
                 WHERE e.CourseID = ?
                 ORDER BY s.Name 
                 """
-        self.__cur.execute(course_title_sql, (course_id,))
+        self.__cur.execute(student_names_sql, (course_id,))
         rows = self.__cur.fetchall()
         student_names = [row[0] for row in rows]
         return (course_title, student_names)
@@ -157,11 +158,26 @@ class RegistrationDatabase:
         # StudentID. The name should be None if the student does not exist.
         student_name_sql = """SELECT s.Name FROM Students s WHERE StudentID = ? """
         self.__cur.execute(student_name_sql, (student_id,))
-        rows = self.__cur.fetchone()
-        # Continue with the rest of the method implementation
-        student_name = rows[0] if rows else None
+        row = self.__cur.fetchone()
 
-
+        # Edge Case: Student Doesn't exist
+        if row is None:
+            # print("Can't Acquire Student\nReason: Student doesn't exist.")
+            return (None,[])
+        
+        student_name = row[0]
+    # Second query starts here
+        course_titles_sql = """
+                    SELECT c.Title
+                    FROM Enrollments e
+                    JOIN Courses c ON e.CourseID = c.CourseID
+                    WHERE e.StudentID = ?
+                    ORDER BY c.Title
+                    """
+        self.__cur.execute(course_titles_sql, (student_id,))
+        rows = self.__cur.fetchall()
+        course_titles = [row[0] for row in rows]
+        return (student_name, course_titles)    
     # ---------------- Transaction control ----------------
 
     def commit(self):
