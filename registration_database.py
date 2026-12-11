@@ -146,7 +146,8 @@ class RegistrationDatabase:
                 """
         self.__cur.execute(sql,(course_id,))
         rows = self.__cur.fetchall()
-        return [row[0] for row in rows]
+        student_names = [row[0] for row in rows]
+        return (course_title, student_names)
         
         
         
