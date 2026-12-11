@@ -12,6 +12,7 @@ A college registration application developed as a final project for Chapter 14 (
 - [Features](#features)
 - [Database design](#database-design)
 - [Application architecture](#application-architecture)
+  - [UML class diagram](#uml-class-diagram)
 - [Project structure](#project-structure)
 - [Getting started](#getting-started)
 - [Application workflow](#application-workflow)
@@ -125,6 +126,103 @@ flowchart TD
 | Optional GUI | Present controls and display results without embedding SQL in widget definitions. |
 
 The instructor-provided Skeleton folder should be the starting point. Preserve its required class names, method signatures, and file organization. Keep generated PyUIBuilder layout code separate from handwritten event handlers and application logic so that future UI exports do not overwrite functional code.
+
+### UML class diagram
+
+The following class diagram reflects the Python classes currently inspected in the repository: `Student`, `Course`, `RegistrationDatabase`, and `DataLoader`. It documents their attributes, methods, and dependencies rather than the database table relationships shown in the entity-relationship diagram above.
+
+```mermaid
+classDiagram
+    direction TB
+
+    class Student {
+        -__student_id
+        -__name
+        -__major
+        +__init__(student_id, name, major)
+        +get_student_id()
+        +get_name()
+        +get_major()
+        +set_student_id(student_id)
+        +set_name(name)
+        +set_major(major)
+        +__str__()
+        +__repr__()
+        +print_student()
+    }
+
+    class Course {
+        -__course_id
+        -__title
+        -__department
+        -__credits
+        +__init__(course_id, title, department, credits)
+        +get_course_id()
+        +get_title()
+        +get_department()
+        +get_credits()
+        +set_course_id(course_id)
+        +set_title(title)
+        +set_department(department)
+        +set_credits(credits)
+        +__str__()
+        +__repr__()
+        +print_course()
+    }
+
+    class RegistrationDatabase {
+        -__conn
+        -__cur
+        +__init__(db_name)
+        -__create_tables()
+        +add_student(student)
+        +update_student(student)
+        +student_exists(student_id) bool
+        +get_all_students() List~Student~
+        +add_course(course)
+        +update_course(course)
+        +course_exists(course_id) bool
+        +get_all_courses() List~Course~
+        +add_enrollment(enrollment)
+        +get_all_enrollments() list
+        +get_students_in_course(course_id) tuple
+        +get_courses_for_student(student_id) tuple
+        +commit()
+        +rollback()
+        +close()
+    }
+
+    class DataLoader {
+        -__db
+        +__init__(db)
+        +load_students(file_path)
+        +load_courses(file_path)
+    }
+
+    class Enrollment {
+        <<planned>>
+        +get_student_id()
+        +get_course_id()
+        +get_enroll_date()
+    }
+
+    DataLoader --> RegistrationDatabase : holds database reference
+    DataLoader ..> Student : imports for loading
+    DataLoader ..> Course : imports for loading
+    RegistrationDatabase ..> Student : accepts and constructs
+    RegistrationDatabase ..> Course : accepts and constructs
+    RegistrationDatabase ..> Enrollment : expects getter interface
+```
+
+**Diagram notation:** `+` denotes a public operation and `-` denotes a private/name-mangled member. Solid arrows represent a stored reference; dashed arrows represent usage dependencies, not inheritance. Return types shown describe the existing method behavior rather than Python type annotations.
+
+**Implementation notes:**
+
+- `RegistrationDatabase` implements all 17 declared methods and encapsulates the SQLite connection and cursor.
+- `Student` and `Course` encapsulate record attributes and expose getters and setters.
+- `DataLoader` stores a database reference; its two loading methods are currently stubs. Each file load is intended to be committed as a single transaction.
+- `Enrollment` is marked as planned because an implementation was not located at the repository root. The three getters shown are the interface expected by `add_enrollment()`, not verified class members.
+- The client and optional GUI are represented in the architecture flowchart above rather than as classes with unverified methods.
 
 ## Project structure
 
