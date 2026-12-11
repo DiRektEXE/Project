@@ -46,7 +46,9 @@ class RegistrationDatabase:
 
     def add_student(self, student):
         # Insert a new row into the Students table using the given Student object.
-        pass
+        sql = """INSERT INTO Students (StudentID, Name, Major) VALUES (?, ?, ?)"""
+        self.__cur.execute(sql, (student.get_student_id(), student.get_name(), student.get_major()))
+        self.__conn.commit()
 
     def update_student(self, student):
         # Update the Name and Major columns of the row whose StudentID matches
