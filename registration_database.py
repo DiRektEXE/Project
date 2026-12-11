@@ -109,7 +109,7 @@ class RegistrationDatabase:
         # object, then commit immediately.
         sql = """INSERT INTO Enrollments (StudentID, CourseID, EnrollDate) VALUES (?, ?, ?)"""
         self.__cur.execute(sql, (enrollment.get_student_id(), enrollment.get_course_id(), enrollment.get_enroll_date()))
-        
+        self.__conn.commit()
 
     def get_all_enrollments(self):
         # Return a list of (student name, course title) tuples, one per row in
@@ -120,17 +120,33 @@ class RegistrationDatabase:
                  JOIN Courses c ON e.CourseID = c.CourseID
                  ORDER BY s.Name, c.Title"""
         self.__cur.execute(sql)
-        return self.__cur.fetchall()
+        return self.__cur.fetchall() #Return list
 
     def get_students_in_course(self, course_id):
         # Return a (course title, list of student names) tuple for the given
         # CourseID. The title should be None if the course does not exist.
-        pass
+        sql = """SELECT c.Title FROM Courses c WHERE CourseID = ?"""
+        self.__cur.execute(sql, (course_id))
+        row = self.__cur.fetchone()
+        if row == None:
+            print("Can't Acquire Course\nReason: Course doesn't exist.")
+            return None
+
+        course_title = row[0] if row else None
+
+        # Second query starts here
+
+
+        
 
     def get_courses_for_student(self, student_id):
         # Return a (student name, list of course titles) tuple for the given
         # StudentID. The name should be None if the student does not exist.
-        pass
+        sql = """SELECT s.Name FROM Students s WHERE StudentID = ? """
+        self.__cur.execute(sql)
+        rows = self.__cur.fetchone()
+        # Continue with the rest of the method implementation
+        student_name = rows[0] if rows else None
 
     # ---------------- Transaction control ----------------
 
