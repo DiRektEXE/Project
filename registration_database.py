@@ -107,12 +107,20 @@ class RegistrationDatabase:
     def add_enrollment(self, enrollment):
         # Insert a new row into the Enrollments table using the given Enrollment
         # object, then commit immediately.
-        pass
+        sql = """INSERT INTO Enrollments (StudentID, CourseID, EnrollDate) VALUES (?, ?, ?)"""
+        self.__cur.execute(sql, (enrollment.get_student_id(), enrollment.get_course_id(), enrollment.get_enroll_date()))
+        
 
     def get_all_enrollments(self):
         # Return a list of (student name, course title) tuples, one per row in
         # Enrollments, joined with Students and Courses.
-        pass
+        sql = """SELECT s.Name, c.Title
+                 FROM Enrollments e
+                 JOIN Students s ON e.StudentID = s.StudentID
+                 JOIN Courses c ON e.CourseID = c.CourseID
+                 ORDER BY s.Name, c.Title"""
+        self.__cur.execute(sql)
+        return self.__cur.fetchall()
 
     def get_students_in_course(self, course_id):
         # Return a (course title, list of student names) tuple for the given
