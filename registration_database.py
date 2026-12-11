@@ -111,6 +111,7 @@ class RegistrationDatabase:
         self.__cur.execute(sql, (enrollment.get_student_id(), enrollment.get_course_id(), enrollment.get_enroll_date()))
         self.__conn.commit()
 
+
     def get_all_enrollments(self):
         # Return a list of (student name, course title) tuples, one per row in
         # Enrollments, joined with Students and Courses.
@@ -122,11 +123,12 @@ class RegistrationDatabase:
         self.__cur.execute(sql)
         return self.__cur.fetchall() 
 
+
     def get_students_in_course(self, course_id):
         # Return a (course title, list of student names) tuple for the given
         # CourseID. The title should be None if the course does not exist.
-        sql = """SELECT c.Title FROM Courses c WHERE CourseID = ?"""
-        self.__cur.execute(sql, (course_id,))
+        student_names_sql = """SELECT c.Title FROM Courses c WHERE CourseID = ?"""
+        self.__cur.execute(student_names_sql, (course_id,))
         row = self.__cur.fetchone()
 
         # Edge Case: Course Doesn't exist
@@ -137,31 +139,28 @@ class RegistrationDatabase:
         course_title = row[0]
 
         # Second query starts here
-        sql = """
+        course_title_sql = """
                 SELECT s.Name
                 FROM Enrollments e
                 JOIN Students s ON e.StudentID = s.StudentID
                 WHERE e.CourseID = ?
                 ORDER BY s.Name 
                 """
-        self.__cur.execute(sql,(course_id,))
+        self.__cur.execute(course_title_sql, (course_id,))
         rows = self.__cur.fetchall()
         student_names = [row[0] for row in rows]
         return (course_title, student_names)
-        
-        
-        
-        
 
-    
+
     def get_courses_for_student(self, student_id):
         # Return a (student name, list of course titles) tuple for the given
         # StudentID. The name should be None if the student does not exist.
-        sql = """SELECT s.Name FROM Students s WHERE StudentID = ? """
-        self.__cur.execute(sql)
+        student_name_sql = """SELECT s.Name FROM Students s WHERE StudentID = ? """
+        self.__cur.execute(student_name_sql, (student_id,))
         rows = self.__cur.fetchone()
         # Continue with the rest of the method implementation
         student_name = rows[0] if rows else None
+
 
     # ---------------- Transaction control ----------------
 
