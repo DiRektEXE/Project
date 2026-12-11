@@ -129,7 +129,7 @@ The instructor-provided Skeleton folder should be the starting point. Preserve i
 
 ### UML class diagram
 
-The following class diagram reflects the Python classes currently inspected in the repository: `Student`, `Course`, `RegistrationDatabase`, and `DataLoader`. It documents their attributes, methods, and dependencies rather than the database table relationships shown in the entity-relationship diagram above.
+The following class diagram reflects the Python classes currently inspected in the repository: `Student`, `Course`, `Enrollment`, `RegistrationDatabase`, and `DataLoader`. It documents their attributes, methods, and dependencies rather than the database table relationships shown in the entity-relationship diagram above.
 
 ```mermaid
 classDiagram
@@ -170,6 +170,22 @@ classDiagram
         +print_course()
     }
 
+    class Enrollment {
+        -__student_id
+        -__course_id
+        -__enroll_date
+        +__init__(student_id, course_id, enroll_date)
+        +get_student_id()
+        +get_course_id()
+        +get_enroll_date()
+        +set_student_id(student_id)
+        +set_course_id(course_id)
+        +set_enroll_date(enroll_date)
+        +__str__()
+        +__repr__()
+        +print_enrollment()
+    }
+
     class RegistrationDatabase {
         -__conn
         -__cur
@@ -199,19 +215,12 @@ classDiagram
         +load_courses(file_path)
     }
 
-    class Enrollment {
-        <<planned>>
-        +get_student_id()
-        +get_course_id()
-        +get_enroll_date()
-    }
-
     DataLoader --> RegistrationDatabase : holds database reference
     DataLoader ..> Student : imports for loading
     DataLoader ..> Course : imports for loading
     RegistrationDatabase ..> Student : accepts and constructs
     RegistrationDatabase ..> Course : accepts and constructs
-    RegistrationDatabase ..> Enrollment : expects getter interface
+    RegistrationDatabase ..> Enrollment : accepts
 ```
 
 **Diagram notation:** `+` denotes a public operation and `-` denotes a private/name-mangled member. Solid arrows represent a stored reference; dashed arrows represent usage dependencies, not inheritance. Return types shown describe the existing method behavior rather than Python type annotations.
@@ -221,7 +230,7 @@ classDiagram
 - `RegistrationDatabase` implements all 17 declared methods and encapsulates the SQLite connection and cursor.
 - `Student` and `Course` encapsulate record attributes and expose getters and setters.
 - `DataLoader` stores a database reference; its two loading methods are currently stubs. Each file load is intended to be committed as a single transaction.
-- `Enrollment` is marked as planned because an implementation was not located at the repository root. The three getters shown are the interface expected by `add_enrollment()`, not verified class members.
+- `Enrollment` is implemented in `enrollment.py`. It stores student and course identifiers and the enrollment date, exposes getters and setters, and supplies the values required by `add_enrollment()`. It associates records through identifiers rather than inheriting from `Student` or `Course`.
 - The client and optional GUI are represented in the architecture flowchart above rather than as classes with unverified methods.
 
 ## Project structure
