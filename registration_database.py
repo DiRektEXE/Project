@@ -55,7 +55,7 @@ class RegistrationDatabase:
         # the given Student object.
         sql = """UPDATE Students SET Name = ?, Major = ? WHERE StudentID = ?"""
         self.__cur.execute(sql, (student.get_name(), student.get_major(), student.get_student_id()))
-        self.__conn.commit()
+        
 
     def student_exists(self, student_id):
         # Return True if a row with this StudentID exists in Students, False otherwise.
@@ -78,14 +78,14 @@ class RegistrationDatabase:
         # Insert a new row into the Courses table using the given Course object.
         sql = """INSERT INTO Courses (CourseID, Title, Department, Credits) VALUES (?, ?, ?, ?)"""
         self.__cur.execute(sql, (course.get_course_id(), course.get_title(), course.get_department(), course.get_credits()))
-        self.__conn.commit()
+        
 
     def update_course(self, course):
         # Update the Title, Department, and Credits columns of the row whose
         # CourseID matches the given Course object.
         sql = """UPDATE Courses SET Title = ?, Department = ?, Credits = ? WHERE CourseID = ?"""
         self.__cur.execute(sql, (course.get_title(), course.get_department(), course.get_credits(), course.get_course_id()))
-        self.__conn.commit()
+        
 
     def course_exists(self, course_id):
         # Return True if a row with this CourseID exists in Courses, False otherwise.
