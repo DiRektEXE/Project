@@ -89,11 +89,18 @@ class RegistrationDatabase:
 
     def course_exists(self, course_id):
         # Return True if a row with this CourseID exists in Courses, False otherwise.
-        pass
+        sql = """SELECT 1 FROM Courses WHERE CourseID = ?"""
+        self.__cur.execute(sql, (course_id,))
+        return self.__cur.fetchone() is not None
+        
 
     def get_all_courses(self):
         # Return a list of Course objects, one per row in Courses, ordered by CourseID.
-        pass
+        sql = """SELECT CourseID, Title, Department, Credits FROM Courses ORDER BY CourseID"""
+        self.__cur.execute(sql)
+        rows = self.__cur.fetchall()
+        return [Course(row[0], row[1], row[2], row[3]) for row in rows]
+    
 
     # ---------------- Enrollments ----------------
 
