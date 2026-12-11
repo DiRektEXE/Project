@@ -76,7 +76,9 @@ class RegistrationDatabase:
 
     def add_course(self, course):
         # Insert a new row into the Courses table using the given Course object.
-        pass
+        sql = """INSERT INTO Courses (CourseID, Title, Department, Credits) VALUES (?, ?, ?, ?)"""
+        self.__cur.execute(sql, (course.get_course_id(), course.get_title(), course.get_department(), course.get_credits()))
+        self.__conn.commit()
 
     def update_course(self, course):
         # Update the Title, Department, and Credits columns of the row whose
