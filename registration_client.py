@@ -179,13 +179,14 @@ def view_all_enrollments(db):
         for student_name, course_title in enrollments:
             print(f"Student: {student_name}   Course: {course_title}")
 
+
 def view_students_in_course(db):
     # Show the courses
     view_all_courses(db)
 
     # Read a CourseID from the user
     course_id = read_int("Enter CourseID to view students: ")
-    if course_id is None:
+    if course_id is None or type(course_id) != int:
         print("Invalid CourseID. Please enter a valid integer.")
         return
 
@@ -198,13 +199,18 @@ def view_students_in_course(db):
     else:
         print(f"Students enrolled in '{course_title}':")
         for name in student_names:
-            print(name)
-    
+            print(name) 
 
 
 def view_courses_for_student(db):
     # Show the students
+    view_all_students(db)
+
     # Read a StudentID from the user
+    student_id = read_int("Enter StudentID to view courses this student enrolled in: ")
+    if student_id is None or  type(student_id) != int:
+        print("Invalid CourseID. Please enter a valid integer.")
+        return
     # Print every course that the student is enrolled in.
     pass
 
