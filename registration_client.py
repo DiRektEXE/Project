@@ -186,7 +186,7 @@ def view_students_in_course(db):
 
     # Read a CourseID from the user
     course_id = read_int("Enter CourseID to view students: ")
-    if course_id is None or type(course_id) != int:
+    if course_id is None:
         print("Invalid CourseID. Please enter a valid integer.")
         return
 
@@ -208,11 +208,12 @@ def view_courses_for_student(db):
 
     # Read a StudentID from the user
     student_id = read_int("Enter StudentID to view courses this student enrolled in: ")
-    if student_id is None or  type(student_id) != int:
-        print("Invalid CourseID. Please enter a valid integer.")
+    if student_id is None:
+        print("Invalid StudentID. Please enter a valid integer.")
         return
+    
     # Print every course that the student is enrolled in.
-    pass
+    
 
 
 # Execute the main function.
