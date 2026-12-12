@@ -17,6 +17,13 @@ class DataLoader:
         # "rb"= read binary mode, since the file is a binary file
             data = pickle.load(file)
 
+        # Iterate through the deserialized records
+        for student_id, name, major in data:
+            # Construct a Student object
+            student = Student(student_id, name, major)
+            # Insert or update the student in the database
+            self.__db.insert_or_update_student(student)
+            
         # Commit once when file is successfully loaded.
             self.__db.commit()
 
