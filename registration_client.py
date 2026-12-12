@@ -215,10 +215,10 @@ def view_courses_for_student(db):
     # Print every course that the student is enrolled in.
     student_name, course_titles = db.get_courses_for_student(student_id)
     if student_name is None:
-        print(f"{student_name} does not exist.")
+        print(f"Student name is invalid.")
         return
     elif not course_titles:
-        print("Course list is empty.")
+        print(f"{student_name} is not enrolled in any courses.")
         return
     else:
         print(f"{student_name} is enrolled in the following courses:")
