@@ -18,18 +18,29 @@ class DataLoader:
             data = pickle.load(file)
 
         # Iterate through the deserialized records
+        record_count = len(data)
+        inserted_count = 0
+        updated_count = 0
+
         for student_id, name, major in data:
             # Construct a Student object
             student = Student(student_id, name, major)
-            # Insert or update the student in the database
-            self.__db.insert_or_update_student(student)
             
+            # Update the student in the database
+            if self.__db.student_exists(student_id):
+                self.__db.update_student(student)
+                updated_count += 1
+
+            # Insert the student into the database if it doesn't already exist
+            else:
+                self.__db.add_student(student)
+                inserted_count += 1            
+
         # Commit once when file is successfully loaded.
-            self.__db.commit()
+        self.__db.commit()
 
         # Return (inserted_count, updated_count).
-
-        
+        return (inserted_count, updated_count)
 
     def load_courses(self, file_path):
         # Unpickle the list of (CourseID, Title, Department, Credits) tuples
