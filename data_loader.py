@@ -14,13 +14,14 @@ class DataLoader:
     def load_students(self, file_path):
         # Unpickle the list of (StudentID, Name, Major) tuples from file_path.
         with open(file_path, "rb") as file:
-            # "rb"= read binary mode, since the file is a binary file
+        # "rb"= read binary mode, since the file is a binary file
             data = pickle.load(file)
-            commit = self.__db.session.commit()
-
 
         # Commit once when file is successfully loaded.
+            self.__db.commit()
+
         # Return (inserted_count, updated_count).
+
         
 
     def load_courses(self, file_path):
