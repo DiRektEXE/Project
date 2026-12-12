@@ -112,8 +112,9 @@ def enroll_student(db):
     view_all_courses(db)
 
     # Read a StudentID and CourseID from the user and verify both exist.
-    student_id = int(input("Enter StudentID to enroll: "))
-    course_id = int(input("Enter CourseID to enroll: "))
+    student_id = read_int("Enter StudentID to enroll: ")
+    course_id = read_int("Enter CourseID to enroll in: ")
+
     if not db.student_exists(student_id):
         print(f"Student with ID {student_id} does not exist.")
         return
@@ -121,39 +122,42 @@ def enroll_student(db):
         print(f"Course with ID {course_id} does not exist.")
         return
 
-    # Add the enrollment and print status message of transaction.
-    else:
-        enrollment = Enrollment(student_id, course_id, datetime.datetime.now())
-        try:
-            db.add_enrollment(enrollment)
-            db.commit()
-            print(f"Student {student_id} enrolled in course {course_id} successfully.")
-        except Exception as e:
-            db.rollback()
-            print(f"Error occurred while enrolling student: {e}")
+    # Add the enrollment and print status message of transaction.    
+    enrollment = Enrollment(student_id, course_id, datetime.datetime.now())
+    try:
+        db.add_enrollment(enrollment)
+        print(f"Student {student_id} enrolled in course {course_id} successfully.")
+
+    except sqlite3.IntegrityError as e:
+        db.rollback()
+        print(f"Error occurred while enrolling student: {e}")
+
+    except sqlite3.Error as e:
+        db.rollback()
+        print(f"An unexpected error occurred: {e}")
 
 
 def view_all_students(db):
     # Print every student in the database.
-    get_all_students = db.get_all_students()
+    students = db.get_all_students()
     
-    if not get_all_students:
+    if not students:
         print("No students found in the database.")
     else:
         print("Students:")
-        for student in get_all_students:
+        for student in students:
             print(student)  # Call the __str__ method to display student details
 
 
 def view_all_courses(db):
     # Print every course in the database.
-    get_all_courses = db.get_all_courses()
+    courses = db.get_all_courses()
     
-    if not get_all_courses:
+    if not courses:
         print("No courses found in the database.")
     else:
         print("Courses:")
-        for course in get_all_courses:
+        for course in courses:
             print(course)  # Call the __str__ method to display course details
 
 
