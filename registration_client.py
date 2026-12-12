@@ -1,5 +1,4 @@
 import sqlite3
-import pickle
 import datetime
 
 from registration_database import RegistrationDatabase
