@@ -41,10 +41,10 @@ class DataLoader:
             # Commit once when file is successfully loaded.
             self.__db.commit()
         
-        except Exception as e:
+        except Exception:
             # Rollback if any error occurs during the loading process
             self.__db.rollback()
-            raise e
+            raise
         
         # Return (inserted_count, updated_count).
         return (inserted_count, updated_count)
