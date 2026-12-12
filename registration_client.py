@@ -14,7 +14,7 @@ COURSES_FILE = 'data/courses.dat'
 def main():
     # Create the RegistrationDatabase and DataLoader objects
     database = RegistrationDatabase(DATABASE_NAME)
-    loader = DataLoader()
+    loader = DataLoader(database)
 
     # Load courses and students data from files to the tables
     load_students(loader, database)
@@ -72,8 +72,15 @@ def load_students(loader, db):
     # Load STUDENTS_FILE through loader. Print how many records were added
     # and updated. Use try/except statement to catch various error and roll back transaction in error.
     try:
-        loader.load_students(STUDENTS_FILE)
+        inserted_count, updated_count = loader.load_students(STUDENTS_FILE)
+
+        # Display the inserted and updated counts
+        print(f"Students inserted: {inserted_count}")
+        print(f"Students updated: {updated_count}")
+
     except Exception as e:
+        # Rollback Transaction
+        db.rollback()
         print(f"Error occurred while loading students: {e}")
 
 def load_courses(loader, db):
