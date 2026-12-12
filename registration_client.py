@@ -72,7 +72,7 @@ def load_students(loader, db):
     # Load STUDENTS_FILE through loader. Print how many records were added
     # and updated. Use try/except statement to catch various error and roll back transaction in error.
     try:
-        loader.Load_students(STUDENTS_FILE)
+        loader.load_students(STUDENTS_FILE)
     except Exception as e:
         print(f"Error occurred while loading students: {e}")
 
