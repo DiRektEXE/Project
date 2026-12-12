@@ -142,14 +142,19 @@ def view_all_students(db):
     else:
         print("Students:")
         for student in get_all_students:
-            student.print_student()  # Call the print_student method to display student details
-           
-
+            print(student)  # Call the __str__ method to display student details
 
 
 def view_all_courses(db):
     # Print every course in the database.
-    pass
+    get_all_courses = db.get_all_courses()
+    
+    if not get_all_courses:
+        print("No courses found in the database.")
+    else:
+        print("Courses:")
+        for course in get_all_courses:
+            print(course)  # Call the __str__ method to display course details
 
 
 def view_all_enrollments(db):
