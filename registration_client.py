@@ -23,9 +23,9 @@ def main():
     # Create a menu loop to allow the user various kinds of operation until exits.
     while True:
         display_menu()
-        choice = read_int("Enter your choice (1-8, 0 to exit): ")
+        choice = read_int("Enter your choice (1-6, 0 to exit): ")
         if choice is None:
-            print("Invalid input. Please enter a number between 0 and 8.")
+            print("Invalid input. Please enter a number between 0 and 6.")
             continue
 
         if choice == 0:
@@ -65,7 +65,10 @@ def display_menu():
 def read_int(prompt):
     # A utility function shared by all worker function for interger reading and validation.
     # Prompt the user for input and return it as an int, or None if invalid.
-    pass
+    try:
+        return int(input(prompt))
+    except ValueError:
+        return None
 
 
 def load_students(loader, db):
@@ -85,15 +88,16 @@ def load_students(loader, db):
 
 def load_courses(loader, db):
     # Similar to load_students(loader, db)
-    
-    # Call the loader to load the courses from COURSES_FILE and add them to the database.
-    loaded_courses = loader.load_courses(COURSES_FILE)
-
-    # Print how many records were added and updated.
-    print(f"{len(loaded_courses)} courses were added/updated.")
 
     # Use try/except statement to catch various errors and roll back transaction in case of error
     try:
+        
+        # Call the loader to load the courses from COURSES_FILE and add them to the database.
+        loaded_courses = loader.load_courses(COURSES_FILE)
+        
+        # Print how many records were added and updated.
+        print(f"{len(loaded_courses)} courses were added/updated.")
+        
         for course in loaded_courses:
             db.add_course(course)
     
@@ -101,8 +105,6 @@ def load_courses(loader, db):
         print(f"Error occurred while loading courses: {e}")
         db.rollback()
     
-    else:
-        db.commit()
 
 
 def enroll_student(db):
@@ -124,7 +126,7 @@ def view_all_courses(db):
 
 def view_all_enrollments(db):
     # Print every enrollment as "Student: ...   Course: ...".
-    pass
+    for
 
 
 def view_students_in_course(db):
