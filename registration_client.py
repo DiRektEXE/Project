@@ -113,7 +113,14 @@ def enroll_student(db):
 
     # Read a StudentID and CourseID from the user and verify both exist.
     student_id = read_int("Enter StudentID to enroll: ")
+    if student_id is None:
+        print("Invalid StudentID. Please enter a valid integer.")
+        return
+    
     course_id = read_int("Enter CourseID to enroll in: ")
+    if course_id is None:
+        print("Invalid CourseID. Please enter a valid integer.")
+        return
 
     if not db.student_exists(student_id):
         print(f"Student with ID {student_id} does not exist.")
@@ -163,8 +170,16 @@ def view_all_courses(db):
 
 def view_all_enrollments(db):
     # Print every enrollment as "Student: ...   Course: ...".
-    pass
+    enrollments = db.get_all_enrollments()
 
+    if not enrollments:
+        print("No enrollments found in the database.")
+    else:
+        print("Enrollments:")
+        for enrollment in enrollments:
+            student = db.get_student(enrollment.student_id)
+            course = db.get_course(enrollment.course_id)
+            print(f"Student: {student.get_name()} (ID: {student.get_student_id()})   Course: {course.get_title()} (ID: {course.get_course_id()})")
 
 def view_students_in_course(db):
     # Show the courses
