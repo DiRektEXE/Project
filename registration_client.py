@@ -71,8 +71,10 @@ def read_int(prompt):
 def load_students(loader, db):
     # Load STUDENTS_FILE through loader. Print how many records were added
     # and updated. Use try/except statement to catch various error and roll back transaction in error.
-    pass
-
+    try:
+        print()
+    except Exception as e:
+        print(f"Error occurred while loading students: {e}")
 
 def load_courses(loader, db):
     # Similar to load_students(loader, db)
