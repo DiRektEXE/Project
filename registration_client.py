@@ -13,14 +13,53 @@ COURSES_FILE = 'data/courses.dat'
 
 def main():
     # Create the RegistrationDatabase and DataLoader objects
+    database = RegistrationDatabase(DATABASE_NAME)
+    loader = DataLoader()
+
     # Load courses and students data from files to the tables
+    load_students(loader, database)
+    load_courses(loader, database)
+
     # Create a menu loop to allow the user various kinds of operation until exits.
-    pass
+    while True:
+        display_menu()
+        choice = read_int("Enter your choice (1-8, 0 to exit): ")
+        if choice is None:
+            print("Invalid input. Please enter a number between 0 and 8.")
+            continue
+
+        if choice == 0:
+            print("Exiting the program.")
+            break
+        elif choice == 1:
+            enroll_student(database)
+        elif choice == 2:
+            view_all_students(database)
+        elif choice == 3:
+            view_all_courses(database)
+        elif choice == 4:
+            view_all_enrollments(database)
+        elif choice == 5:
+            view_students_in_course(database)
+        elif choice == 6:
+            view_courses_for_student(database)
+        else:
+            print("Invalid choice. Please try again.")
+
+    
 
 
 def display_menu():
     # Print the numbered menu of available actions.
-    pass
+    print("Registration System Menu:")
+    print("-------------------------")
+    print("1. Enroll Student")
+    print("2. View All Students")
+    print("3. View All Courses")
+    print("4. View All Enrollments")
+    print("5. View Students in a Course")
+    print("6. View Courses for a Student")
+    print("0. Exit")
 
 
 def read_int(prompt):
@@ -37,7 +76,24 @@ def load_students(loader, db):
 
 def load_courses(loader, db):
     # Similar to load_students(loader, db)
-    pass
+    
+    # Call the loader to load the courses from COURSES_FILE and add them to the database.
+    loaded_courses = loader.load_courses(COURSES_FILE)
+
+    # Print how many records were added and updated.
+    print(f"{len(loaded_courses)} courses were added/updated.")
+
+    # Use try/except statement to catch various errors and roll back transaction in case of error
+    try:
+        for course in loaded_courses:
+            db.add_course(course)
+    
+    except Exception as e:
+        print(f"Error occurred while loading courses: {e}")
+        db.rollback()
+    
+    else:
+        db.commit()
 
 
 def enroll_student(db):
