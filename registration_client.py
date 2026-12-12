@@ -33,21 +33,29 @@ def main():
                 continue
 
             if choice == 0:
+                print()
                 print("Exiting the program.")
                 break
             elif choice == 1:
+                print()
                 enroll_student(database)
             elif choice == 2:
+                print()
                 view_all_students(database)
             elif choice == 3:
+                print()
                 view_all_courses(database)
             elif choice == 4:
+                print()
                 view_all_enrollments(database)
             elif choice == 5:
+                print()
                 view_students_in_course(database)
             elif choice == 6:
+                print()
                 view_courses_for_student(database)
             else:
+                print()
                 print("Invalid choice. Please try again.")
     # perform cleanup
     finally:
@@ -58,6 +66,7 @@ def main():
 
 def display_menu():
     # Print the numbered menu of available actions.
+    print()
     print("Registration System Menu:")
     print("-------------------------")
     print("1. Enroll Student")
@@ -66,7 +75,7 @@ def display_menu():
     print("4. View All Enrollments")
     print("5. View Students in a Course")
     print("6. View Courses for a Student")
-    print("0. Exit")
+    print("0. Exit\n")
 
 
 def read_int(prompt):
