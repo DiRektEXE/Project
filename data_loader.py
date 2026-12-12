@@ -20,7 +20,7 @@ class DataLoader:
             data = pickle.load(file)
 
         # Initialize counters for inserted and updated records
-        record_count = len(data)
+        # record_count = len(data)
         inserted_count = 0
         updated_count = 0
 
@@ -50,7 +50,36 @@ class DataLoader:
         return (inserted_count, updated_count)
 
     def load_courses(self, file_path):
-        # Unpickle the list of (CourseID, Title, Department, Credits) tuples
-        # from file_path. Commit once after the entire file has been processed. 
-        # Return(inserted_count, updated_count).
-        pass
+        # Unpickle the list of (CourseID, Title, Department, Credits) tuples from file_path. 
+        with open(file_path, "rb") as file:
+            data = pickle.load(file)
+
+        # Initialize counters for inserted and updated records
+        inserted_count = 0
+        updated_count = 0
+
+        try:
+            # Iterate through the unpickled records
+            for course_id, title, department, credits in data:
+                # Construct a Course object using the unpickled data
+                course = Course(course_id, title, department, credits)
+
+                # Update the course in the database
+                if self.__db.course_exists(course_id):
+                    self.__db.update_course(course)
+                    upadted_cout += 1
+                else:
+                    self.__db.add_course(course)
+                    inserted_count += 1 
+            
+            # Commit once after the entire file has been processed. 
+            self.__db.commit()
+        
+        except Exception:
+            # Rollback if any error occurs during the loading process
+            self._db.rollback()
+            raise
+        
+        # Return (inserted_count, updated_count).
+        return(inserted_count, updated_count)
+        
