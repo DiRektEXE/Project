@@ -106,9 +106,31 @@ def load_courses(loader, db):
 
 def enroll_student(db):
     # Show the current students and courses.
+    print("Current Students:")
+    view_all_students(db)
+    print("\nCurrent Courses:")
+    view_all_courses(db)
+
     # Read a StudentID and CourseID from the user and verify both exist.
+    student_id = int(input("Enter StudentID to enroll: "))
+    course_id = int(input("Enter CourseID to enroll: "))
+    if not db.student_exists(student_id):
+        print(f"Student with ID {student_id} does not exist.")
+        return
+    if not db.course_exists(course_id):
+        print(f"Course with ID {course_id} does not exist.")
+        return
+
     # Add the enrollment and print status message of transaction.
-    pass
+    else:
+        enrollment = Enrollment(student_id, course_id, datetime.datetime.now())
+        try:
+            db.add_enrollment(enrollment)
+            db.commit()
+            print(f"Student {student_id} enrolled in course {course_id} successfully.")
+        except Exception as e:
+            db.rollback()
+            print(f"Error occurred while enrolling student: {e}")
 
 
 def view_all_students(db):
