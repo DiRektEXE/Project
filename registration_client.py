@@ -135,7 +135,16 @@ def enroll_student(db):
 
 def view_all_students(db):
     # Print every student in the database.
-    pass
+    get_all_students = db.get_all_students()
+    
+    if not get_all_students:
+        print("No students found in the database.")
+    else:
+        print("Students:")
+        for student in get_all_students:
+            student.print_student()  # Call the print_student method to display student details
+           
+
 
 
 def view_all_courses(db):
