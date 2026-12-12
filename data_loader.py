@@ -1,7 +1,7 @@
 from student import Student
 from course import Course
 import pickle
-import sqlite3
+
 
 class DataLoader:
     """Reads student and course data from pickled .dat files and loads data into
