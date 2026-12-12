@@ -94,7 +94,7 @@ def load_courses(loader, db):
         inserted_count, updated_count = loader.load_courses(COURSES_FILE)
         
         # Print how many records were added and updated.
-         # Display the inserted and updated counts
+        # Display the inserted and updated counts
         print(f"Courses inserted: {inserted_count}")
         print(f"Courses updated: {updated_count}")
     
@@ -176,10 +176,8 @@ def view_all_enrollments(db):
         print("No enrollments found in the database.")
     else:
         print("Enrollments:")
-        for enrollment in enrollments:
-            student = db.get_student(enrollment.student_id)
-            course = db.get_course(enrollment.course_id)
-            print(f"Student: {student.get_name()} (ID: {student.get_student_id()})   Course: {course.get_title()} (ID: {course.get_course_id()})")
+        for Name, Title in enrollments:
+            print(f"Student: {Name}   Course: {Title}")
 
 def view_students_in_course(db):
     # Show the courses
