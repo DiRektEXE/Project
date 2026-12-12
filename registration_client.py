@@ -176,14 +176,30 @@ def view_all_enrollments(db):
         print("No enrollments found in the database.")
     else:
         print("Enrollments:")
-        for Name, Title in enrollments:
-            print(f"Student: {Name}   Course: {Title}")
+        for student_name, course_title in enrollments:
+            print(f"Student: {student_name}   Course: {course_title}")
 
 def view_students_in_course(db):
     # Show the courses
+    view_all_courses(db)
+
     # Read a CourseID from the user
+    course_id = read_int("Enter CourseID to view students: ")
+    if course_id is None:
+        print("Invalid CourseID. Please enter a valid integer.")
+        return
+
     # Print every student enrolled in that course.
-    pass
+    course_title, student_names = db.get_students_in_course(course_id)
+    if course_title is None:
+        print(f"Course with ID {course_id} does not exist.")
+    elif not student_names:
+        print(f"No students are enrolled in the course '{course_title}'.")
+    else:
+        print(f"Students enrolled in '{course_title}':")
+        for name in student_names:
+            print(name)
+    
 
 
 def view_courses_for_student(db):
