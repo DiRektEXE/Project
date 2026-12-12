@@ -4,7 +4,6 @@ from student import Student
 from course import Course
 
 
-
 class DataLoader:
     """
     Imports student and course records from pickled data files.
@@ -20,7 +19,7 @@ class DataLoader:
     def __init__(self, db):
         self.__db = db
 
-    def load_students(self, file_path: str) -> tuple[int, int]:
+    def load_students(self, file_path):
         """
     Import student records from a pickled data file.
 
@@ -38,7 +37,7 @@ class DataLoader:
         
         # Unpickle the list of (StudentID, Name, Major) tuples from file_path.
         with open(file_path, "rb") as file:
-        # "rb"= read binary mode, since the file is a binary file
+            # "rb"= read binary mode, since the file is a binary file
             data = pickle.load(file)
 
         # Initialize counters for inserted and updated records
@@ -69,7 +68,21 @@ class DataLoader:
         
         return (inserted_count, updated_count)
 
-    def load_courses(self, file_path: str) -> tuple[int, int]:
+    def load_courses(self, file_path):
+        """ 
+            Import course records from a pickled data file.
+        
+            Args:
+                file_path: Path to the course data file.
+                
+            Returns:
+                A tuple containing the number of inserted and updated course records.
+
+            Raises:
+                Exception: If the file cannot be read or the import cannot be completed successfully.       
+        
+        """
+        
         # Unpickle the list of (CourseID, Title, Department, Credits) tuples from file_path. 
         with open(file_path, "rb") as file:
             data = pickle.load(file)
@@ -87,19 +100,18 @@ class DataLoader:
                 # Update the course in the database
                 if self.__db.course_exists(course_id):
                     self.__db.update_course(course)
-                    updated_cout += 1
+                    updated_count += 1
                 else:
                     self.__db.add_course(course)
                     inserted_count += 1 
             
-            # Commit once after the entire file has been processed. 
+            # Commit only after all records have been processed successfully.
             self.__db.commit()
         
         except Exception:
-            # Rollback if any error occurs during the loading process
+            # Undo pending changes to prevent a partial file import.
             self.__db.rollback()
             raise
 
-        # Return (inserted_count, updated_count).
         return (inserted_count, updated_count)
         
