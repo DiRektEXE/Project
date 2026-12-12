@@ -88,24 +88,21 @@ def load_students(loader, db):
 
 def load_courses(loader, db):
     # Similar to load_students(loader, db)
-
     # Use try/except statement to catch various errors and roll back transaction in case of error
     try:
-        
         # Call the loader to load the courses from COURSES_FILE and add them to the database.
-        loaded_courses = loader.load_courses(COURSES_FILE)
+        inserted_count, updated_count = loader.load_courses(COURSES_FILE)
         
         # Print how many records were added and updated.
-        print(f"{len(loaded_courses)} courses were added/updated.")
-        
-        for course in loaded_courses:
-            db.add_course(course)
+         # Display the inserted and updated counts
+        print(f"Courses inserted: {inserted_count}")
+        print(f"Courses updated: {updated_count}")
     
     except Exception as e:
-        print(f"Error occurred while loading courses: {e}")
+        # Rollback Transaction
         db.rollback()
-    
-
+        print(f"Error occurred while loading courses: {e}")
+        
 
 def enroll_student(db):
     # Show the current students and courses.
@@ -126,7 +123,7 @@ def view_all_courses(db):
 
 def view_all_enrollments(db):
     # Print every enrollment as "Student: ...   Course: ...".
-    for
+    pass
 
 
 def view_students_in_course(db):
