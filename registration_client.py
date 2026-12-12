@@ -14,38 +14,46 @@ COURSES_FILE = 'data/courses.dat'
 def main():
     # Create the RegistrationDatabase and DataLoader objects
     database = RegistrationDatabase(DATABASE_NAME)
-    loader = DataLoader(database)
 
-    # Load courses and students data from files to the tables
-    load_students(loader, database)
-    load_courses(loader, database)
 
     # Create a menu loop to allow the user various kinds of operation until exits.
-    while True:
-        display_menu()
-        choice = read_int("Enter your choice (1-6, 0 to exit): ")
-        if choice is None:
-            print("Invalid input. Please enter a number between 0 and 6.")
-            continue
+    
+    try:
+        loader = DataLoader(database)
+            
+        # Load courses and students data from files to the tables
+        load_students(loader, database)
+        load_courses(loader, database)
 
-        if choice == 0:
-            print("Exiting the program.")
-            break
-        elif choice == 1:
-            enroll_student(database)
-        elif choice == 2:
-            view_all_students(database)
-        elif choice == 3:
-            view_all_courses(database)
-        elif choice == 4:
-            view_all_enrollments(database)
-        elif choice == 5:
-            view_students_in_course(database)
-        elif choice == 6:
-            view_courses_for_student(database)
-        else:
-            print("Invalid choice. Please try again.")
+        
+        while True:
+            display_menu()
+            choice = read_int("Enter your choice (1-6, 0 to exit): ")
+            if choice is None:
+                print("Invalid input. Please enter a number between 0 and 6.")
+                continue
 
+            if choice == 0:
+                print("Exiting the program.")
+                break
+            elif choice == 1:
+                enroll_student(database)
+            elif choice == 2:
+                view_all_students(database)
+            elif choice == 3:
+                view_all_courses(database)
+            elif choice == 4:
+                view_all_enrollments(database)
+            elif choice == 5:
+                view_students_in_course(database)
+            elif choice == 6:
+                view_courses_for_student(database)
+            else:
+                print("Invalid choice. Please try again.")
+    # perform cleanup
+    finally:
+        # Close database connection after exiting the loop
+        database.close()
     
 
 
